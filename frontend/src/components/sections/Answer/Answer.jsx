@@ -1,4 +1,5 @@
 import ChapterLabel from '@/components/common/ChapterLabel/ChapterLabel';
+import Button from '@/components/common/Button/Button';
 import Reveal from '@/components/common/Reveal/Reveal';
 import './Answer.css';
 
@@ -38,6 +39,14 @@ export default function Answer() {
             </Reveal>
           ))}
         </div>
+        <Reveal className="prod-teaser" aria-labelledby="teaser-title">
+          <div className="pt-txt">
+            <span className="pt-k mono">Our First Product</span>
+            <h3 id="teaser-title">askAcross: Your Campus, One Question Away.</h3>
+            <p>An AI assistant for the Across eCampus that finds courses and research across nine universities and helps fill in forms. You stay in control.</p>
+          </div>
+          <Button href="#askacross" arrow magnetic>Discover askAcross</Button>
+        </Reveal>
       </div>
     </section>
   );

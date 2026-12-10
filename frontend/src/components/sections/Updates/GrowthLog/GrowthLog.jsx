@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState } from 'react';
 import { clamp01, useScrollFrame } from '@/hooks/useScrollFrame';
 import { GROWTH } from '@/data/growth';
-import { getNextMilestone } from '@/utils/milestones';
+import { getUpcomingMilestones } from '@/utils/milestones';
 import { pad2 } from '@/utils/format';
 import { prefersReducedMotion } from '@/hooks/useReducedMotion';
 import GrowthEntry from './GrowthEntry/GrowthEntry';
@@ -12,7 +12,7 @@ import './GrowthLog.css';
 /** Vertical timeline whose stem "grows" as you scroll; entries light up as the stem reaches them. */
 export default function GrowthLog() {
   const ref = useRef(null);
-  const next = useMemo(() => getNextMilestone(), []);
+  const [next, ...later] = useMemo(() => getUpcomingMilestones(), []);
   const count = GROWTH.length + (next ? 1 : 0);
   const [lit, setLit] = useState(() => Array(count).fill(false));
   const RM = useMemo(() => prefersReducedMotion(), []);
@@ -47,7 +47,7 @@ export default function GrowthLog() {
           <GrowthEntry key={g.title} entry={g} num={pad2(i + 1)} side={i % 2 ? 'r' : 'l'} lit={lit[i]} />
         )
       )}
-      {next && <FutureEntry milestone={next} side={GROWTH.length % 2 ? 'r' : 'l'} lit={lit[GROWTH.length]} />}
+      {next && <FutureEntry milestone={next} later={later} side={GROWTH.length % 2 ? 'r' : 'l'} lit={lit[GROWTH.length]} />}
     </div>
   );
 }

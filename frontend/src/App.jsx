@@ -5,16 +5,18 @@ import Footer from '@/components/layout/Footer/Footer';
 import Background from '@/components/layout/Background/Background';
 import Home from '@/components/pages/Home/Home';
 import Legal from '@/components/pages/Legal/Legal';
+import Product from '@/components/pages/Product/Product';
 import ChatAssistant from '@/components/widgets/ChatAssistant/ChatAssistant';
-import { LEGAL_PAGES, useHashRoute } from '@/hooks/useHashRoute';
+import { PAGES, useHashRoute } from '@/hooks/useHashRoute';
 import { scrollToTarget } from '@/utils/smoothScroll';
 
 const HOME_TITLE = 'Radix · Eight Minds. One Foundation.';
-const LEGAL_TITLES = { imprint: 'Imprint · Radix', privacy: 'Privacy Policy · Radix' };
+const PAGE_TITLES = { imprint: 'Imprint · Radix', privacy: 'Privacy Policy · Radix', askacross: 'askAcross · Your Campus, One Question Away · Radix' };
 
 export default function App() {
   const hash = useHashRoute();
-  const legal = LEGAL_PAGES.includes(hash) ? hash : null;
+  // a separate page (legal pages, the askAcross product page) replaces the home page
+  const legal = PAGES.includes(hash) ? hash : null;
   const homeY = useRef(0);
   const wasLegal = useRef(false);
 
@@ -26,7 +28,7 @@ export default function App() {
   }, []);
 
   useLayoutEffect(() => {
-    document.title = legal ? LEGAL_TITLES[legal] : HOME_TITLE;
+    document.title = legal ? PAGE_TITLES[legal] : HOME_TITLE;
     if (legal) {
       scrollToTarget(0, { immediate: true });
     } else if (hash) {
@@ -48,7 +50,7 @@ export default function App() {
       if (!a) return;
       const id = a.getAttribute('href').slice(1);
       const current = window.location.hash.slice(1);
-      if (LEGAL_PAGES.includes(id) || LEGAL_PAGES.includes(current)) return;
+      if (PAGES.includes(id) || PAGES.includes(current)) return;
       const el = id && id !== 'top' ? document.getElementById(id) : null;
       if (id && id !== 'top' && !el) return;
       e.preventDefault();
@@ -64,7 +66,7 @@ export default function App() {
       <Disclaimer />
       <Header />
       <Background />
-      {legal ? <Legal page={legal} /> : <Home />}
+      {legal === 'askacross' ? <Product /> : legal ? <Legal page={legal} /> : <Home />}
       <Footer />
       <ChatAssistant />
     </>

@@ -13,7 +13,7 @@ export default function Footer() {
           </div>
           <div>
             <h4>Company</h4>
-            <ul><li><a href="#about">About</a></li><li><a href="#team">Team</a></li><li><a href="#updates">Updates</a></li></ul>
+            <ul><li><a href="#askacross">askAcross</a></li><li><a href="#about">About</a></li><li><a href="#team">Team</a></li><li><a href="#updates">Updates</a></li></ul>
           </div>
           <div>
             <h4>Contact</h4>

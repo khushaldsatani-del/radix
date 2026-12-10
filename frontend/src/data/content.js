@@ -1,4 +1,5 @@
 export const NAV_LINKS = [
+  { href: '#askacross', label: 'askAcross' },
   { href: '#about', label: 'About' },
   { href: '#team', label: 'Team' },
   { href: '#updates', label: 'Updates' },

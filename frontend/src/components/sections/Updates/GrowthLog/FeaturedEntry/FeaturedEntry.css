@@ -5,7 +5,9 @@
   grid-column: 1; grid-row: 2; width: min(820px, 100%); padding: 0; overflow: hidden; display: grid; grid-template-columns: 1.05fr 1fr;
   align-items: stretch; gap: 0; border-color: var(--sand-2); background: #fff;
 }
-.ge.feat .card.no-photo { grid-template-columns: 1fr; }
+.ge.feat .card.no-photo { grid-template-columns: 1fr; width: min(640px, 100%); }
+.ge.feat .card.no-photo .award { grid-template-columns: auto 1fr; column-gap: 26px; align-items: center; }
+@media (max-width: 520px) { .ge.feat .card.no-photo .award { grid-template-columns: 1fr; } }
 .ge.feat .card::before { display: none; }
 .ge.feat .photo { margin: 0; position: relative; background: #fff; overflow: hidden; border-right: 1px solid var(--sand-2); padding: 40px 16px 44px; display: grid; place-items: center; }
 /* --e comes from GrowthLog.jsx (scroll-scrubbed) */

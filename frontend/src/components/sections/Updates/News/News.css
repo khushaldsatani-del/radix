@@ -10,6 +10,6 @@
 .post p { color: var(--muted); font-size: var(--fs-sm); }
 @media (max-width: 1000px) and (min-width: 641px) {
   .news { grid-template-columns: 1fr 1fr; }
-  .news > :last-child { grid-column: 1 / -1; }
+  .news > :last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
 @media (max-width: 640px) { .news { grid-template-columns: 1fr; } .post { padding: 20px; } }

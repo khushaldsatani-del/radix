@@ -13,18 +13,18 @@ export function getAssistantFaq() {
     },
     {
       q: 'What Are You Building?', k: ['build', 'building', 'product', 'assistant', 'ecampus', 'across', 'topic', 'project', 'working on', 'ai'],
-      a: <>An AI assistant for the <b>Across eCampus</b> that helps students and teachers find courses, events and research.</>,
+      a: <><b>askAcross</b>, an AI assistant for the <b>Across eCampus</b> that helps students and teachers find courses, events and research. <a href="#askacross">See how it works</a>.</>,
     },
     {
       q: 'Who Is On The Team?', k: ['team', 'member', 'members', 'founder', 'founders', 'people', 'who is on', 'who works', 'students'],
       a: <>Eight founders: {TEAM.map((t) => t.name).join(', ')}. <a href="#team">Meet them</a>.</>,
     },
     {
-      q: 'How Did Pitch 1 Go?', k: ['rank', 'ranking', 'place', 'result', 'results', 'won', 'win', 'pitch 1', 'first pitch', '1st', 'podium', 'third', '3rd', 'bronze', 'how did'],
-      a: <>We came <b>3rd</b> in the audience vote at our first pitch on 4 November 2026. <a href="#updates">See the growth log</a>.</>,
+      q: 'How Did Your Pitches Go?', k: ['rank', 'ranking', 'place', 'result', 'results', 'won', 'win', 'pitch 1', 'pitch 2', 'first pitch', 'second pitch', '1st', '2nd', 'podium', 'third', '3rd', 'bronze', 'how did'],
+      a: <>We came <b>3rd</b> in the audience vote at both Pitch 1 (4 November 2026) and Pitch 2 (26 November 2026). <a href="#updates">See the growth log</a>.</>,
     },
     {
-      q: "What's Next?", k: ['next', 'pitch', 'upcoming', 'pitch 2', 'when', 'date', 'milestone', 'milestones', 'future', 'plan', 'plans'],
+      q: "What's Next?", k: ['next', 'pitch', 'upcoming', 'pitch 3', 'demo', 'when', 'date', 'milestone', 'milestones', 'future', 'plan', 'plans'],
       a: next ? <>Next up is <b>{next.title}</b> on {formatLong(next.iso)}.</> : <>All our pitches are done.</>,
     },
     {

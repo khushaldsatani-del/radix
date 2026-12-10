@@ -18,3 +18,15 @@
   .answers > :last-child { grid-column: 1 / -1; }
 }
 @media (max-width: 640px) { .answers { grid-template-columns: 1fr; } .ans { padding: 24px 22px; } }
+
+/* askAcross teaser, links to the product page */
+.prod-teaser {
+  margin-top: 18px; display: flex; align-items: center; justify-content: space-between; gap: 18px 28px; flex-wrap: wrap;
+  padding: clamp(22px, 3vw, 30px) clamp(22px, 3vw, 34px); border-radius: 24px; background: var(--navy); color: #fff;
+}
+.prod-teaser .pt-txt { display: grid; gap: 6px; max-width: 64ch; min-width: 0; }
+.prod-teaser .pt-k { color: var(--mint); }
+.prod-teaser h3 { font-size: var(--fs-h4); font-weight: 800; color: #fff; }
+.prod-teaser p { color: rgba(255, 255, 255, .78); font-size: var(--fs-sm); }
+.prod-teaser .btn.solid { background: #fff; color: var(--navy); }
+.prod-teaser .btn.solid:hover { color: #fff; }

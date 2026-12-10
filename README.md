@@ -13,9 +13,9 @@ frontend/
   public/images/            shared static assets (served at /images/...)
   index.html                Vite entry HTML
   src/
-    main.jsx, App.jsx       entry + page routing (#imprint, #privacy)
+    main.jsx, App.jsx       entry + page routing (#imprint, #privacy, #askacross)
     styles/                 global.css, variables.css, animations.css
-    data/                   EDIT CONTENT HERE: team.js, growth.js, content.js, assistant.jsx
+    data/                   EDIT CONTENT HERE: team.js, growth.js, content.js, assistant.jsx, product.js
     hooks/                  useInView, useHashRoute, useReducedMotion
     utils/                  rootSystem (canvas roots), format, milestones
     components/
@@ -26,7 +26,7 @@ frontend/
                             Process (StepList, StepPanel), Team (TeamCard),
                             Updates (GrowthLog (GrowthEntry, FeaturedEntry, FutureEntry), News (NewsCard)),
                             Contact (ContactInfo, ContactForm)
-      pages/                Home, Legal (Imprint, Privacy)
+      pages/                Home, Legal (Imprint, Privacy), Product (askAcross page, ChatMock)
       widgets/              ChatAssistant (ChatPanel, ChatMessage)
 backend/                    reserved for server code
 legacy/                     the original single-file site (backup)
